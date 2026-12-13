@@ -36,9 +36,9 @@ LIDARR__AUTH__APIKEY = { secret = "upstream-key" }
 [[service]]
 id          = "lidarr-adapter"
 name        = "Lidarr adapter"
-image       = "ghcr.io/lemonfiber/lidarr-adapter"
-digest      = "sha256:f427a897ab432a17e0094134edc08c3ca170643fd00b2b8555e8d7465969ea3d"
-tag         = "main-962f52204150"
+image       = "ghcr.io/lemonfiber-plugins/lidarr"
+digest      = "sha256:d3e8faa431eb25743e2e549194a545d61ff0b057e83c881b212faaa93a09166b"
+tag         = "main-709faa7333b2"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull, library.curate and music.curate contracts by calling Lidarr, beside it, with the key lemonfiber minted for it."
