@@ -256,7 +256,7 @@ async fn an_album_is_followed_over_library_curate_by_lidarr_s_own_album_id() {
     assert_eq!(
         serde_json::from_slice::<serde_json::Value>(&body).ok(),
         Some(serde_json::json!([
-            { "id": 7, "title": "Kind of Blue", "year": 1959, "monitored": true }
+            { "id": "7", "title": "Kind of Blue", "year": 1959, "monitored": true }
         ]))
     );
     assert!(fake
