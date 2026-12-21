@@ -22,6 +22,8 @@ listens     = 8686
 health      = { kind = "http", path = "/ping", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 300
+stand_ins   = { "api.lidarr.audio" = "stand-ins/api.lidarr.audio.json", "lidarr.servarr.com" = "stand-ins/lidarr.servarr.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "music metadata providers"
 asks_for    = "Reads artist, album and track information for the music in your library."
 takes_data  = true
@@ -32,6 +34,7 @@ replaces    = "lidarr"
 
 [service.env]
 LIDARR__AUTH__APIKEY = { secret = "upstream-key" }
+LIDARR__LOG__ANALYTICSENABLED = "False"
 
 [[service]]
 id          = "lidarr-adapter"
@@ -44,10 +47,9 @@ reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull, library.curate and music.curate contracts by calling Lidarr, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.pull@1", "library.curate@1", "music.curate@1"]
+speaks      = ["indexer.pull@1.1", "library.curate@1.11", "music.curate@1.2"]
 fronts      = "lidarr"
 provides    = ["library.curate", "music.curate"]
-outside     = { "music.curate@1/lookup-answers" = "api.lidarr.audio" }
 upstream    = { api_key = { secret = "upstream-key" } }
 
 [[secret]]

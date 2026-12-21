@@ -33,6 +33,7 @@ lemonfiber minted for NZBHydra2.
 | `conformance/indexer.pull@1/` | The adapter's answer to each `indexer.pull` conformance case, in front of the pinned Lidarr |
 | `conformance/library.curate@1/` | The adapter's answer to each `library.curate` conformance case, in front of the pinned Lidarr |
 | `conformance/music.curate@1/` | The adapter's answer to each `music.curate` conformance case, in front of the pinned Lidarr |
+| `stand-ins/` | What the hosts Lidarr reaches outside the stack answer while it is recorded |
 | `Dockerfile` | The adapter's image |
 | `targets.toml` | The lemonfiber its checks run against, and the core the adapter is built on |
 | `proofs.json` | What those checks said, committed |
