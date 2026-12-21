@@ -14,5 +14,6 @@ Komga = "Komga"
 gotson = "gotson"
 
 [files]
-# The titles Lidarr's catalogue answers a lookup with, as their artists spell them.
-extend-exclude = ["conformance/music.curate@1/lookup-answers.json"]
+# The titles Lidarr's catalogue answers a lookup with, as their artists spell them, and
+# the catalogue's own answers its stand-in holds.
+extend-exclude = ["conformance/music.curate@1/lookup-answers.json", "stand-ins/"]
