@@ -27,14 +27,34 @@ pub const SERVICE: &str = "lidarr";
 /// The version of Lidarr's API this adapter speaks.
 pub const API_VERSION: u32 = 1;
 
-/// What this adapter says it is: the contracts it speaks and the release it supports.
+/// The minor of `indexer.pull` it answers up to: the one `pull` is declared from.
+pub const PULL_MINOR: u32 = 1;
+
+/// The minor of `music.curate` it answers up to: the one a candidate says it is approximate
+/// from.
+pub const MUSIC_MINOR: u32 = 2;
+
+/// What this adapter says it is: the contracts it speaks, each as `plugin.toml` names it,
+/// and the release it supports.
 #[must_use]
 pub fn about() -> About {
     About {
         speaks: vec![
-            lemonfiber_contract::spoken(indexer::pull::CAPABILITY, indexer::pull::MAJOR),
-            lemonfiber_contract::spoken(library::curate::CAPABILITY, library::curate::MAJOR),
-            lemonfiber_contract::spoken(music::curate::CAPABILITY, music::curate::MAJOR),
+            lemonfiber_contract::spoken_at(
+                indexer::pull::CAPABILITY,
+                indexer::pull::MAJOR,
+                PULL_MINOR,
+            ),
+            lemonfiber_contract::spoken_at(
+                library::curate::CAPABILITY,
+                library::curate::MAJOR,
+                lemonfiber_ports::service::TEXT_IDS,
+            ),
+            lemonfiber_contract::spoken_at(
+                music::curate::CAPABILITY,
+                music::curate::MAJOR,
+                MUSIC_MINOR,
+            ),
         ],
         upstream: UPSTREAM.to_owned(),
         releases: vec![Release {
