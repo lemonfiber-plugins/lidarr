@@ -17,5 +17,6 @@ requirement = [
   { id = "ARCH-R395", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
   { id = "ARCH-R414", state = "partial", evidence = ["src/adapter.rs", "src/adapter/tests.rs::an_album_is_followed_over_library_curate_by_lidarr_s_own_album_id", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
   { id = "ARCH-R508", state = "done", evidence = ["src/adapter.rs::PULL_MINOR", "src/adapter/tests.rs::it_speaks_the_curator_contracts_and_names_the_release_its_recordings_were_taken_from", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
-  { id = "ARCH-R988", state = "partial", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
+  { id = "ARCH-R988", state = "done", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
+  { id = "ARCH-R1100", state = "partial", evidence = ["src/adapter.rs::MUSIC_MINOR", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
 ]

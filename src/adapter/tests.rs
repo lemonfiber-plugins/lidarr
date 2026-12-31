@@ -2,8 +2,11 @@ use std::sync::Arc;
 
 use axum::body::Body;
 use axum::http::{header, Request, StatusCode};
+use lemonfiber_adapter_kit::testing::unborne;
 use lemonfiber_contract::adapter::{about_path, ready_path, About};
+use lemonfiber_contract::capabilities::indexer;
 use lemonfiber_fixtures::http::{Answer, Fake};
+use serde_json::json;
 use tower::ServiceExt as _;
 
 use super::{about, kit, lidarr, Lidarr, DIGEST, RELEASE, UPSTREAM};
@@ -62,7 +65,7 @@ fn it_speaks_the_curator_contracts_and_names_the_release_its_recordings_were_tak
         [
             "indexer.pull@1.1",
             "library.curate@1.11",
-            "music.curate@1.2"
+            "music.curate@1.3"
         ]
     );
     assert_eq!(said.upstream, UPSTREAM);
@@ -72,6 +75,25 @@ fn it_speaks_the_curator_contracts_and_names_the_release_its_recordings_were_tak
             .map(|release| (release.version.as_str(), release.digest.as_str()))
             .collect::<Vec<_>>(),
         [(RELEASE, DIGEST)]
+    );
+}
+
+#[tokio::test]
+async fn it_answers_every_operation_it_says_it_offers_and_no_other() {
+    let hydra = json!({"aggregator": {
+        "key": a_key(),
+        "name": "conformance",
+        "protocol": "nzbhydra2",
+        "url": "http://conformance-aggregator:5076",
+    }});
+
+    assert_eq!(
+        unborne(
+            &kit(a_key(), curator(&Fake::silent())),
+            &[(indexer::pull::add_aggregator::OPERATION, hydra)]
+        )
+        .await,
+        Vec::<String>::new()
     );
 }
 

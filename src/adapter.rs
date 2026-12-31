@@ -4,11 +4,12 @@ use std::sync::Arc;
 
 use adapter_kit_music::curator::Curator as Music;
 use adapter_kit_servarr::client::Servarr;
-use adapter_kit_servarr::curator::{Curator, Files};
+use adapter_kit_servarr::curator::{Curator, Files, NO_PULL, TELLS_NOTHING};
 use lemonfiber_adapter_kit::credential::Holding;
 use lemonfiber_adapter_kit::{Kit, Readiness};
-use lemonfiber_contract::adapter::{About, Release};
+use lemonfiber_contract::adapter::{About, Release, Statement};
 use lemonfiber_contract::capabilities::{indexer, library, music};
+use lemonfiber_contract::{Named, Reasoned, Spoken};
 use lemonfiber_ports::http::Http;
 
 use crate::formats::Formats;
@@ -27,41 +28,77 @@ pub const SERVICE: &str = "lidarr";
 /// The version of Lidarr's API this adapter speaks.
 pub const API_VERSION: u32 = 1;
 
-/// The minor of `indexer.pull` it answers up to: the one `pull` is declared from.
+/// The minor of `indexer.pull` it knows every operation and field up to.
 pub const PULL_MINOR: u32 = 1;
 
-/// The minor of `music.curate` it answers up to: the one a candidate says it is approximate
-/// from.
-pub const MUSIC_MINOR: u32 = 2;
+/// The minor of `music.curate` it knows every operation and field up to.
+pub const MUSIC_MINOR: u32 = 3;
 
-/// What this adapter says it is: the contracts it speaks, each as `plugin.toml` names it,
-/// and the release it supports.
-#[must_use]
-pub fn about() -> About {
-    About {
-        speaks: vec![
-            lemonfiber_contract::spoken_at(
-                indexer::pull::CAPABILITY,
-                indexer::pull::MAJOR,
-                PULL_MINOR,
-            ),
-            lemonfiber_contract::spoken_at(
-                library::curate::CAPABILITY,
-                library::curate::MAJOR,
-                lemonfiber_ports::service::TEXT_IDS,
-            ),
-            lemonfiber_contract::spoken_at(
-                music::curate::CAPABILITY,
-                music::curate::MAJOR,
-                MUSIC_MINOR,
-            ),
-        ],
-        upstream: UPSTREAM.to_owned(),
+/// Why nothing asked of a series or a film alone is offered.
+const MUSIC_ALONE: &str = "Lidarr files music, and this asks of a series or a film";
+
+/// Each operation of `indexer.pull` Lidarr never does.
+const NOT_PULLED: &[Reasoned] = &[Reasoned {
+    operation: indexer::pull::pull::OPERATION,
+    why: NO_PULL,
+}];
+
+/// Each operation of `indexer.pull` no recording shows.
+const NOT_SHOWN: &[Reasoned] = &[Reasoned {
+    operation: indexer::pull::add_aggregator::OPERATION,
+    why: "The case names Prowlarr, and Lidarr adds the aggregator it reads as a Newznab indexer, NZBHydra2, which no case names",
+}];
+
+/// Each operation of `library.curate` Lidarr never does.
+const NOT_CURATED: &[Reasoned] = &[
+    of_no_music(library::curate::lookup::OPERATION),
+    of_no_music(library::curate::add_plan::OPERATION),
+    of_no_music(library::curate::add::OPERATION),
+    of_no_music(library::curate::catalogued::OPERATION),
+    of_no_music(library::curate::held_title::OPERATION),
+    of_no_music(library::curate::request::OPERATION),
+    of_no_music(library::curate::remove::OPERATION),
+    of_no_music(library::curate::files::OPERATION),
+    of_no_music(library::curate::delete_files::OPERATION),
+    Reasoned {
+        operation: library::curate::events::OPERATION,
+        why: TELLS_NOTHING,
+    },
+];
+
+/// Each contract this adapter speaks, and what it offers of it.
+const SPEAKS: &[Spoken] = &[
+    indexer::pull::speaking(PULL_MINOR)
+        .without(NOT_PULLED)
+        .unshown(NOT_SHOWN),
+    library::curate::speaking(lemonfiber_ports::service::TEXT_IDS).without(NOT_CURATED),
+    music::curate::speaking(MUSIC_MINOR),
+];
+
+/// `operation`, which asks of a series or a film alone.
+const fn of_no_music(operation: Named) -> Reasoned {
+    Reasoned {
+        operation,
+        why: MUSIC_ALONE,
+    }
+}
+
+/// What this adapter states of itself: what it speaks and offers, and the release it supports.
+fn statement() -> Statement {
+    Statement {
+        speaks: SPEAKS,
+        upstream: UPSTREAM,
         releases: vec![Release {
             version: RELEASE.to_owned(),
             digest: DIGEST.to_owned(),
         }],
     }
+}
+
+/// What this adapter says it is.
+#[must_use]
+pub fn about() -> About {
+    statement().about()
 }
 
 /// One Lidarr, as each contract the adapter speaks asks it.
@@ -102,7 +139,7 @@ pub fn kit(key: String, lidarr: Lidarr) -> Kit {
         let asked = Arc::clone(&asked);
         Box::pin(async move { asked.servarr().answers().await })
     });
-    Kit::new(key, about())
+    Kit::new(key, statement())
         .ready_when(ready)
         .serving(indexer::pull::served(Arc::clone(&lidarr.library)))
         .serving(library::curate::served(lidarr.library))
