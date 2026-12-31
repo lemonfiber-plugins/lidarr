@@ -1,21 +1,24 @@
 # What this repository implements, one row per requirement (OPS-R74).
 #
-# `done` means the requirement is met in full by what is here, `partial` that this
-# repository holds its part and the rest lives elsewhere, `open` that nothing here
-# meets it yet. The release gate and the no-stubs gate read this file; a pull
-# request that changes whether a requirement is met changes its row.
+# `done` means this repository's share of the requirement is finished, `partial` that
+# its share is started and not finished, `open` that nothing here meets it yet. A
+# requirement is met only where a searched repository records it `done` and none
+# records it `partial` or `open` (ADR-0065). The release gate and the no-stubs gate
+# read this file; a pull request that changes whether a requirement is met changes its
+# row.
 #
 # Writing the adapter's key and its upstream's credential, running it as the operator,
 # and embedding this plugin in the default bundle are the core's.
 
 requirement = [
-  { id = "F14-R6", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
-  { id = "F14-R13", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::the_adapter_names_the_release_and_digest_its_recordings_were_taken_from"] },
-  { id = "F14-R15", state = "partial", evidence = ["Cargo.toml", "Dockerfile", ".github/workflows/release.yml"] },
-  { id = "F14-R27", state = "partial", evidence = ["Dockerfile", ".github/workflows/adapter.yml"] },
-  { id = "F14-R28", state = "partial", evidence = ["src/main.rs", "src/adapter.rs"] },
-  { id = "ARCH-R395", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
-  { id = "ARCH-R414", state = "partial", evidence = ["src/adapter.rs", "src/adapter/tests.rs::an_album_is_followed_over_library_curate_by_lidarr_s_own_album_id", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
+  { id = "F14-R6", state = "done", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
+  { id = "F14-R13", state = "done", evidence = ["src/adapter.rs", "tests/conformance.rs::the_adapter_names_the_release_and_digest_its_recordings_were_taken_from"] },
+  { id = "F14-R15", state = "done", evidence = ["Cargo.toml", "Dockerfile", ".github/workflows/plugin.yml", "tests/targets.rs::every_core_crate_is_pinned_at_the_core_targets_toml_names"] },
+  { id = "F14-R27", state = "done", evidence = ["Dockerfile", ".github/workflows/adapter.yml"] },
+  { id = "F14-R28", state = "done", evidence = ["src/main.rs", "src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
+  { id = "ARCH-R395", state = "done", evidence = ["src/adapter.rs", "src/adapter/tests.rs::music_is_looked_up_in_lidarr_s_catalogue_over_its_own_contract", "src/adapter/tests.rs::it_answers_every_operation_it_says_it_offers_and_no_other", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
+  { id = "ARCH-R414", state = "done", evidence = ["src/adapter.rs", "src/adapter/tests.rs::an_album_is_followed_over_library_curate_by_lidarr_s_own_album_id", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
   { id = "ARCH-R508", state = "done", evidence = ["src/adapter.rs::PULL_MINOR", "src/adapter/tests.rs::it_speaks_the_curator_contracts_and_names_the_release_its_recordings_were_taken_from", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
-  { id = "ARCH-R988", state = "partial", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
+  { id = "ARCH-R988", state = "done", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
+  { id = "ARCH-R1100", state = "done", evidence = ["src/adapter.rs::MUSIC_MINOR", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "conformance/music.curate@1/files-answers.json"] },
 ]

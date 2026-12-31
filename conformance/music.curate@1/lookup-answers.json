@@ -7,7 +7,7 @@
     "headers": {"content-type": "application/json"},
     "json": {
       "found": [
-        {"by": "Susan Howe", "cover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cd7cd5fe-f9bf-45c7-88a8-8e7b4349b128/33065395838-1200.jpg", "format": null, "name": "Concordance", "reference": "c684a8bb-fa16-4e25-a096-5f1c6f654b87", "state": "may-ask", "year": 2021},
+        {"by": "Susan Howe", "cover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/cd7cd5fe-f9bf-45c7-88a8-8e7b4349b128/33065395838-1200.jpg", "format": null, "name": "Concordance", "reference": "<redacted>", "state": "may-ask", "year": 2021},
         {"by": "DubDude", "cover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/949955f9-b8be-4d14-99d0-fd0787dfe427/33814407559-1200.jpg", "format": null, "name": "Conformacion Del Ser", "reference": "31125672-63b6-44ef-946b-69d1bf0559eb", "state": "may-ask", "year": 2022},
         {"by": "Weyron", "cover": "https://images.lidarr.audio/cache/https://coverartarchive.org/release/bfd6dcdd-c7b7-4f71-8253-34f01a9576e0/34427141898-1200.jpg", "format": null, "name": "Carformance", "reference": "9c6480df-1515-45fd-a3f3-a140ba2485c3", "state": "may-ask", "year": 2021},
         {"by": "U2", "cover": null, "format": null, "name": "Press Conferance Mexico 1992", "reference": "2a1bc9c9-dd36-303b-860a-012b9a173ec4", "state": "may-ask", "year": 1997},

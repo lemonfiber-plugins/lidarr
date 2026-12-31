@@ -15,7 +15,7 @@
         {"id": 2, "name": "Lossless"},
         {"id": 3, "name": "Standard"}
       ],
-      "root_folders": ["/data/conformance"],
+      "root_folders": ["<redacted>"],
       "units": ["album", "artist"]
     }
   }
